@@ -78,3 +78,13 @@ body {
   0%   { opacity: 0.9; }
   100% { opacity: 0; }
 }
+
+/* markøren på ringen */
+.time-marker path {
+  fill: #ff4d5a;
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(255, 77, 90, 0.8));
+  pointer-events: none;
+}
