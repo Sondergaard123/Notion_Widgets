@@ -6,41 +6,21 @@
 document.title = 'Interactive Map';
 
 angular.module("app", ["leaflet-directive"])
-.controller('GermanMapCtrl', ["$scope", "$http", function($scope, $http) {
+.controller('GermanMapCtrl', ["$scope", "$http", "leafletData", function($scope, $http, leafletData) {
   $scope.showCenterCoords = false;
+  $scope.selectedCountry = {};
+  $scope.selectedCountryData = {};
 
   // Landegrænser (geojson) og landedata fra offentlige GitHub-repositories
-  $scope.countriesGeoJson = "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json";
-  $scope.countriesJson = "https://cdn.jsdelivr.net/gh/lukes/ISO-3166-Countries-with-Regional-Codes@master/all/all.json";
-
-  $scope.$on("leafletDirectiveMap.geojsonMouseover", function(event, feature, leafletEvent) {
-    countryMouseover(feature, leafletEvent);
-  });
-  $scope.$on("leafletDirectiveMap.geojsonClick", function(event, featureSelected, leafletEvent) {
-    countryClick(featureSelected, leafletEvent);
-  });
+  var countriesGeoJson = "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json";
+  var countriesJson = "https://cdn.jsdelivr.net/gh/lukes/ISO-3166-Countries-with-Regional-Codes@master/all/all.json";
 
   var continentProperties = {
-    "150": {
-      name: 'Europe',
-      colors: [ '#F00', '#C33', '#900', '#F33', '#F66' ]
-    },
-    "019": {
-      name: 'America',
-      colors: [ '#069', '#366', '#036', '#39C', '#69C' ]
-    },
-    "002": {
-      name: 'Africa',
-      colors: [ '#0C0', '#393', '#090', '#3F3', '#6F6' ]
-    },
-    "142": {
-      name: 'Asia',
-      colors: [ '#FC0', '#C93', '#990', '#FC3', '#FC6' ]
-    },
-    "009": {
-      name: 'Oceania',
-      colors: [ '#C06', '#936', '#906', '#C39', '#C69' ]
-    }
+    "150": { name: 'Europe',  colors: [ '#F00', '#C33', '#900', '#F33', '#F66' ] },
+    "019": { name: 'America', colors: [ '#069', '#366', '#036', '#39C', '#69C' ] },
+    "002": { name: 'Africa',  colors: [ '#0C0', '#393', '#090', '#3F3', '#6F6' ] },
+    "142": { name: 'Asia',    colors: [ '#FC0', '#C93', '#990', '#FC3', '#FC6' ] },
+    "009": { name: 'Oceania', colors: [ '#C06', '#936', '#906', '#C39', '#C69' ] }
   };
 
   angular.extend($scope, {
@@ -54,34 +34,16 @@ angular.module("app", ["leaflet-directive"])
       labels: [ 'Europe', 'America', 'Africa', 'Asia', 'Oceania' ]
     },
     defaults: {
-      // Kort uden stednavne (https, så det virker i Notion)
-      tileLayer: "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png"
+      // Lysegråt kort uden stednavne og uden API-nøgle
+      tileLayer: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      tileLayerOptions: {
+        attribution: 'Tiles &copy; Esri'
+      }
     }
   });
 
-  function selectCountry(country, event, color, fillColor) {
-    var layer = event.target;
-    layer.setStyle({
-      weight: 2,
-      color: color,
-      fillColor: fillColor
-    });
-    layer.bringToFront();
-  }
-
-  // Klik på et land
-  function countryClick(country, event) {
-    selectCountry(country, event, '#444', '#fff');
-    $scope.selectedCountry = country;
-    $scope.selectedCountryData = $scope.countries[country.id] || {};
-    console.log("click: ", country.properties.name);
-    console.log($scope.selectedCountryData);
-  }
-
-  // Mus over et land
-  function countryMouseover(country, event) {
-    selectCountry(country, event, '#666', '#ddd');
-  }
+  var geoLayer = null;
+  var selectedLayer = null;
 
   // Find farve til landet ud fra kontinent
   function getColor(country) {
@@ -93,9 +55,9 @@ angular.module("app", ["leaflet-directive"])
     return colors[index];
   }
 
-  function style(country) {
+  function style(feature) {
     return {
-      fillColor: getColor($scope.countries[country.id]),
+      fillColor: getColor($scope.countries[feature.id]),
       weight: 1,
       opacity: 1,
       color: 'White',
@@ -103,8 +65,43 @@ angular.module("app", ["leaflet-directive"])
     };
   }
 
-  // Hent landedata
-  $http.get($scope.countriesJson).success(function(data, status) {
+  function highlight(layer, color, fillColor) {
+    layer.setStyle({
+      weight: 2,
+      color: color,
+      fillColor: fillColor
+    });
+    if (!L.Browser.ie && !L.Browser.opera) {
+      layer.bringToFront();
+    }
+  }
+
+  // Kobl hover og klik på hvert land
+  function onEachFeature(feature, layer) {
+    layer.on({
+      mouseover: function() {
+        if (layer !== selectedLayer) { highlight(layer, '#666', '#ddd'); }
+      },
+      mouseout: function() {
+        if (layer !== selectedLayer) { geoLayer.resetStyle(layer); }
+      },
+      click: function() {
+        if (selectedLayer && selectedLayer !== layer) {
+          geoLayer.resetStyle(selectedLayer);
+        }
+        selectedLayer = layer;
+        highlight(layer, '#444', '#fff');
+        $scope.$evalAsync(function() {
+          $scope.selectedCountry = feature;
+          $scope.selectedCountryData = $scope.countries[feature.id] || {};
+        });
+        console.log("click: ", feature.properties.name);
+      }
+    });
+  }
+
+  // 1) Hent landedata
+  $http.get(countriesJson).success(function(data) {
     $scope.countries = {};
     for (var i = 0; i < data.length; i++) {
       var country = data[i];
@@ -112,16 +109,13 @@ angular.module("app", ["leaflet-directive"])
       $scope.countries[country['alpha-3']] = country;
     }
 
-    // Hent landegrænser (geojson)
-    $http.get($scope.countriesGeoJson).success(function(geo, status) {
-      angular.extend($scope, {
-        geojson: {
-          data: geo,
+    // 2) Hent landegrænser og tegn dem på kortet
+    $http.get(countriesGeoJson).success(function(geo) {
+      leafletData.getMap().then(function(map) {
+        geoLayer = L.geoJson(geo, {
           style: style,
-          resetStyleOnMouseout: true
-        },
-        selectedCountry: {},
-        selectedCountryData: {}
+          onEachFeature: onEachFeature
+        }).addTo(map);
       });
     }).error(function() {
       console.log("Kunne ikke hente landegrænser");
