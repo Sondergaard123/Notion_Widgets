@@ -25,8 +25,8 @@ angular.module("app", ["leaflet-directive"])
 
   angular.extend($scope, {
     center: {
-      lat: 40,
-      lng: 15,
+      lat: 42,
+      lng: 10,
       zoom: 1
     },
     legend: {
@@ -34,13 +34,9 @@ angular.module("app", ["leaflet-directive"])
       labels: [ 'Europe', 'America', 'Africa', 'Asia', 'Oceania' ]
     },
     defaults: {
-      // Mørkt kort uden stednavne og uden API-nøgle
+      // Fliserne bliver skjult/fjernet nedenfor, så kun landene tegnes
       tileLayer: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-      tileLayerOptions: {
-        attribution: 'Tiles &copy; Esri',
-        noWrap: true   // kortet gentager sig ikke i siderne
-      },
-      minZoom: 1
+      minZoom: 0
     }
   });
 
@@ -62,7 +58,7 @@ angular.module("app", ["leaflet-directive"])
       fillColor: getColor($scope.countries[feature.id]),
       weight: 1,
       opacity: 1,
-      color: '#222',
+      color: '#191919',
       fillOpacity: 0.75
     };
   }
@@ -74,6 +70,16 @@ angular.module("app", ["leaflet-directive"])
   function selectedStyle(layer) {
     layer.setStyle({ weight: 3, color: '#fff', fillOpacity: 1 });
     layer.bringToFront();   // kun ved klik, ikke ved hover
+  }
+
+  // Tilpas kortets zoom, så hele verden fylder boksen
+  function fitWorld(map) {
+    map.invalidateSize();
+    var size = map.getSize();
+    var zx = Math.log(size.x / 256) / Math.LN2;
+    var zy = Math.log(size.y / (0.64 * 256)) / Math.LN2;
+    var z = Math.max(0, Math.min(zx, zy) - 0.05);
+    map.setView([42, 10], z, { animate: false });
   }
 
   // Kobl hover og klik på hvert land
@@ -100,6 +106,13 @@ angular.module("app", ["leaflet-directive"])
     });
   }
 
+  // Fjern kortfliserne, så der kun er en ensfarvet baggrund
+  function removeTiles(map) {
+    map.eachLayer(function(l) {
+      if (l instanceof L.TileLayer) { map.removeLayer(l); }
+    });
+  }
+
   // 1) Hent landedata
   $http.get(countriesJson).success(function(data) {
     $scope.countries = {};
@@ -112,14 +125,18 @@ angular.module("app", ["leaflet-directive"])
     // 2) Hent landegrænser og tegn dem på kortet
     $http.get(countriesGeoJson).success(function(geo) {
       leafletData.getMap().then(function(map) {
+        removeTiles(map);
+
         geoLayer = L.geoJson(geo, {
           style: style,
           onEachFeature: onEachFeature,
           filter: function(feature) { return feature.id !== 'ATA'; }  // skjul Antarktis
         }).addTo(map);
 
-        // Lås kortet til én verdensflade
-        map.setMaxBounds([[-85, -180], [85, 180]]);
+        map.setMaxBounds([[-90, -220], [90, 220]]);
+
+        fitWorld(map);
+        window.addEventListener('resize', function() { fitWorld(map); });
       });
     }).error(function() {
       console.log("Kunne ikke hente landegrænser");
