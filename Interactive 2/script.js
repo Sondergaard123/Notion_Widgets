@@ -25,8 +25,8 @@ angular.module("app", ["leaflet-directive"])
 
   angular.extend($scope, {
     center: {
-      lat: 57.0168,
-      lng: 15.6445,
+      lat: 40,
+      lng: 15,
       zoom: 1
     },
     legend: {
@@ -34,11 +34,13 @@ angular.module("app", ["leaflet-directive"])
       labels: [ 'Europe', 'America', 'Africa', 'Asia', 'Oceania' ]
     },
     defaults: {
-      // Lysegråt kort uden stednavne og uden API-nøgle
-      tileLayer: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      // Mørkt kort uden stednavne og uden API-nøgle
+      tileLayer: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       tileLayerOptions: {
-        attribution: 'Tiles &copy; Esri'
-      }
+        attribution: 'Tiles &copy; Esri',
+        noWrap: true   // kortet gentager sig ikke i siderne
+      },
+      minZoom: 1
     }
   });
 
@@ -48,7 +50,7 @@ angular.module("app", ["leaflet-directive"])
   // Find farve til landet ud fra kontinent
   function getColor(country) {
     if (!country || !country["region-code"] || !continentProperties[country["region-code"]]) {
-      return "#FFF";
+      return "#555";
     }
     var colors = continentProperties[country["region-code"]].colors;
     var index = country["alpha-3"].charCodeAt(0) % colors.length;
@@ -60,27 +62,25 @@ angular.module("app", ["leaflet-directive"])
       fillColor: getColor($scope.countries[feature.id]),
       weight: 1,
       opacity: 1,
-      color: 'White',
-      fillOpacity: 0.7
+      color: '#222',
+      fillOpacity: 0.75
     };
   }
 
-  function highlight(layer, color, fillColor) {
-    layer.setStyle({
-      weight: 2,
-      color: color,
-      fillColor: fillColor
-    });
-    if (!L.Browser.ie && !L.Browser.opera) {
-      layer.bringToFront();
-    }
+  function hoverStyle(layer) {
+    layer.setStyle({ weight: 2, color: '#fff', fillOpacity: 0.95 });
+  }
+
+  function selectedStyle(layer) {
+    layer.setStyle({ weight: 3, color: '#fff', fillOpacity: 1 });
+    layer.bringToFront();   // kun ved klik, ikke ved hover
   }
 
   // Kobl hover og klik på hvert land
   function onEachFeature(feature, layer) {
     layer.on({
       mouseover: function() {
-        if (layer !== selectedLayer) { highlight(layer, '#666', '#ddd'); }
+        if (layer !== selectedLayer) { hoverStyle(layer); }
       },
       mouseout: function() {
         if (layer !== selectedLayer) { geoLayer.resetStyle(layer); }
@@ -90,7 +90,7 @@ angular.module("app", ["leaflet-directive"])
           geoLayer.resetStyle(selectedLayer);
         }
         selectedLayer = layer;
-        highlight(layer, '#444', '#fff');
+        selectedStyle(layer);
         $scope.$evalAsync(function() {
           $scope.selectedCountry = feature;
           $scope.selectedCountryData = $scope.countries[feature.id] || {};
@@ -114,8 +114,12 @@ angular.module("app", ["leaflet-directive"])
       leafletData.getMap().then(function(map) {
         geoLayer = L.geoJson(geo, {
           style: style,
-          onEachFeature: onEachFeature
+          onEachFeature: onEachFeature,
+          filter: function(feature) { return feature.id !== 'ATA'; }  // skjul Antarktis
         }).addTo(map);
+
+        // Lås kortet til én verdensflade
+        map.setMaxBounds([[-85, -180], [85, 180]]);
       });
     }).error(function() {
       console.log("Kunne ikke hente landegrænser");
