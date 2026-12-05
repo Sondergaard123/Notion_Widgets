@@ -34,18 +34,47 @@ body {
 
 /* globussen */
 .sphere {
-  fill: #222;
-  stroke: #333;
+  fill: #2c2c2c;
+  stroke: #3a3a3a;
   stroke-width: 1;
 }
 
 .graticule {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.07);
   stroke-width: 0.5;
 }
 
 .country {
   stroke: #191919;
   stroke-width: 0.3;
+}
+
+/* nat-skyggen (flere lag giver blød kant) */
+.night {
+  fill: #000;
+  fill-opacity: 0.14;
+  stroke: none;
+  pointer-events: none;
+}
+
+/* din placering */
+.you-dot {
+  fill: #ff4d5a;
+  stroke: #fff;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.you-ring {
+  fill: none;
+  stroke: #ff4d5a;
+  stroke-width: 2;
+  pointer-events: none;
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { opacity: 0.9; }
+  100% { opacity: 0; }
 }
