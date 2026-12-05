@@ -1,24 +1,41 @@
 @import url("https://fonts.googleapis.com/css?family=Mali:700&display=swap");
 
+/* Skift denne farve, hvis baggrunden ikke passer til din Notion
+   (#191919 = mørkt tema, #ffffff = lyst tema) */
+:root {
+  --bg: #191919;
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
 }
+
 body {
   min-height: 100vh;
-  background: #faf1f5;
+  background: var(--bg);
   color: #3a3a3a;
   display: flex;
   font-family: "Mali", sans-serif;
 }
-/* center the visualization in the viewport */
+
+/* centrér figuren i vinduet */
 .viz {
   margin: auto;
+  text-align: center;
 }
-/* size the svg to cover a considerable portion of the viewport */
+
 .viz svg {
-  width: 80vmin;
+  width: 78vmin;
   height: auto;
   text-transform: uppercase;
+}
+
+.hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #777;
+  text-transform: none;
+  letter-spacing: 0.05em;
 }
