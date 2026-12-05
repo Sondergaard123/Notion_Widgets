@@ -2,6 +2,7 @@
 
 /* Idéen: .viz-containeren indeholder
 - en donut, der viser døgnets timer
+- en markør på donuten, der viser hvad klokken er hos dig
 - en roterende globus, hvor midten viser, hvor det er middag lige nu
 - en skygge, der viser, hvor det er nat
 - en prik, der viser, hvor du selv er
@@ -9,6 +10,7 @@
 
 // ÆNDR HER, hvis du vil have et andet sted end København
 const YOU_ARE_HERE = { lon: 12.57, lat: 55.68 };
+const YOU_TIMEZONE = 'Europe/Copenhagen';
 
 const viz = d3.select('.viz');
 
@@ -67,9 +69,11 @@ const hours = d3.range(24).map(hour => ({
   value: cardinal.map(({ point }) => point).includes(hour) ? 2 : 1,
 }));
 
+const ringInner = size / 2 - 25;
+
 const arc = d3
   .arc()
-  .innerRadius(size / 2 - 25)
+  .innerRadius(ringInner)
   .outerRadius(size / 2);
 
 const pie = d3
@@ -143,6 +147,43 @@ center
     return y;
   })
   .attr('dy', 15);
+
+// TIDSMARKØR PÅ RINGEN
+// En lille trekant mellem globussen og ringen, der peger ud mod det aktuelle klokkeslæt.
+// Tegnet øverst (kl. 12) og drejet rundt om midten.
+const marker = center
+  .append('g')
+  .attr('class', 'time-marker');
+
+marker
+  .append('path')
+  .attr('d', `M0,${-ringInner + 2} L7,${-ringInner + 15} L-7,${-ringInner + 15} Z`);
+
+// Klokkeslæt (0-24, med decimaler) i din tidszone
+const clockFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: YOU_TIMEZONE,
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+  hourCycle: 'h23',
+});
+
+function localHours(time) {
+  try {
+    const parts = clockFormat.formatToParts(new Date(time));
+    const get = type => parseInt(parts.find(p => p.type === type).value, 10);
+    return (get('hour') % 24) + get('minute') / 60 + get('second') / 3600;
+  } catch (e) {
+    const d = new Date(time);
+    return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+  }
+}
+
+function updateMarker(time) {
+  // middag (12) = øverst, midnat (0) = nederst, 6 = venstre, 18 = højre
+  const degrees = (localHours(time) / 24) * 360 + 180;
+  marker.attr('transform', `rotate(${degrees})`);
+}
 
 // SOLENS POSITION
 // Finder det punkt på jorden, hvor solen står lige over hovedet
@@ -225,7 +266,6 @@ Promise.all([
 
   // NAT-SKYGGEN
   // Flere lag oven på hinanden giver en blød kant (tusmørke).
-  // Tallet er, hvor langt fra det mørkeste punkt (modsat solen) laget rækker.
   const NIGHT_RADII = [90, 84, 78, 72, 66];
   const nightCircle = d3.geoCircle().precision(2);
 
@@ -245,7 +285,7 @@ Promise.all([
   const youRing = globe.append('path').attr('class', 'you-ring');
   const youDot = globe.append('path').attr('class', 'you-dot');
 
-  // Tegn globussen for et givent tidspunkt (millisekunder)
+  // Tegn globussen og markøren for et givent tidspunkt (millisekunder)
   function draw(time) {
     const date = new Date(time);
     const sun = sunPosition(date);
@@ -264,6 +304,9 @@ Promise.all([
     // Prikken forsvinder af sig selv, når stedet er på bagsiden af globussen
     youRing.attr('d', ringPath(youGeo));
     youDot.attr('d', dotPath(youGeo));
+
+    // Markøren på ringen
+    updateMarker(time);
   }
 
   // Live-tid eller tidsforløb (en hel dag på ca. 20 sekunder)
