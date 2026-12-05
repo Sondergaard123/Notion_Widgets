@@ -1,7 +1,13 @@
+/* Skift denne farve, hvis baggrunden ikke passer til din Notion */
+:root {
+  --bg: #191919;
+}
+
 body, html {
   height: 100%;
   padding: 0;
   margin: 0;
+  background: var(--bg);
 }
 
 html {
@@ -76,7 +82,12 @@ html {
 }
 
 .leaflet-container {
-  background-color: #191919;
+  background-color: var(--bg);
+}
+
+/* Skjul kortfliserne, så kun landene vises på ensfarvet baggrund */
+.leaflet-tile-pane {
+  display: none;
 }
 
 /* Mørk styling af zoom-knapper og kreditering */
