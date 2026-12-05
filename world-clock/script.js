@@ -3,7 +3,13 @@
 /* Idéen: .viz-containeren indeholder
 - en donut, der viser døgnets timer
 - en roterende globus, hvor midten viser, hvor det er middag lige nu
+- en skygge, der viser, hvor det er nat
+- en prik, der viser, hvor du selv er
 */
+
+// ÆNDR HER, hvis du vil have et andet sted end København
+const YOU_ARE_HERE = { lon: 12.57, lat: 55.68 };
+
 const viz = d3.select('.viz');
 
 const margin = 10;
@@ -138,6 +144,33 @@ center
   })
   .attr('dy', 15);
 
+// SOLENS POSITION
+// Finder det punkt på jorden, hvor solen står lige over hovedet
+function sunPosition(date) {
+  const rad = Math.PI / 180;
+
+  // dag på året (1-366)
+  const startOfYear = Date.UTC(date.getUTCFullYear(), 0, 0);
+  const dayOfYear = (date.getTime() - startOfYear) / 86400000;
+
+  // solens deklination (hvor langt nord/syd solen står, ændrer sig med årstiderne)
+  const declination = -23.44 * Math.cos(rad * (360 / 365) * (dayOfYear + 10));
+
+  // tidsækvationen (solen går lidt for hurtigt/langsomt i løbet af året)
+  const B = rad * (360 / 364) * (dayOfYear - 81);
+  const eqTimeMinutes = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+
+  const utcHours = date.getUTCHours()
+    + date.getUTCMinutes() / 60
+    + date.getUTCSeconds() / 3600
+    + date.getUTCMilliseconds() / 3600000;
+
+  let lon = (12 - utcHours - eqTimeMinutes / 60) * 15;
+  lon = ((lon + 540) % 360) - 180; // hold længdegraden mellem -180 og 180
+
+  return { lon, lat: declination, utcHours };
+}
+
 // GLOBUS
 const urlTsv = 'https://cdn.jsdelivr.net/npm/world-atlas@1.1.4/world/110m.tsv';
 const urlTopojson = 'https://cdn.jsdelivr.net/npm/world-atlas@1.1.4/world/110m.json';
@@ -147,14 +180,12 @@ Promise.all([
   d3.json(urlTopojson)
 ])
 .then(([tsv, json]) => {
-  // land-id -> kontinent
   const continents = tsv.reduce((acc, curr) => {
     acc[curr.iso_n3] = curr.continent;
     return acc;
   }, {});
 
   const continentsArray = [...new Set(Object.values(continents))];
-
   const countries = topojson.feature(json, json.objects.countries);
 
   // Ortografisk projektion = en rigtig globus set udefra
@@ -176,7 +207,7 @@ Promise.all([
     .attr('class', 'sphere')
     .attr('d', geoPath);
 
-  // fint net af længde- og breddegrader
+  // net af længde- og breddegrader
   const graticule = globe
     .append('path')
     .datum(d3.geoGraticule10())
@@ -192,18 +223,47 @@ Promise.all([
     .attr('class', 'country')
     .attr('fill', d => `hsl(${360 / continentsArray.length * continentsArray.findIndex(continent => continent === continents[d.id])}, 90%, 80%)`);
 
+  // NAT-SKYGGEN
+  // Flere lag oven på hinanden giver en blød kant (tusmørke).
+  // Tallet er, hvor langt fra det mørkeste punkt (modsat solen) laget rækker.
+  const NIGHT_RADII = [90, 84, 78, 72, 66];
+  const nightCircle = d3.geoCircle().precision(2);
+
+  const nightPaths = globe
+    .append('g')
+    .selectAll('path')
+    .data(NIGHT_RADII)
+    .enter()
+    .append('path')
+    .attr('class', 'night');
+
+  // DIN PLACERING
+  const youGeo = { type: 'Point', coordinates: [YOU_ARE_HERE.lon, YOU_ARE_HERE.lat] };
+  const dotPath = d3.geoPath().projection(projection).pointRadius(4.5);
+  const ringPath = d3.geoPath().projection(projection).pointRadius(11);
+
+  const youRing = globe.append('path').attr('class', 'you-ring');
+  const youDot = globe.append('path').attr('class', 'you-dot');
+
   // Tegn globussen for et givent tidspunkt (millisekunder)
-  // Midten af globussen er det sted, hvor solen står højest (det er middag)
   function draw(time) {
     const date = new Date(time);
-    const utcHours = date.getUTCHours()
-      + date.getUTCMinutes() / 60
-      + date.getUTCSeconds() / 3600
-      + date.getUTCMilliseconds() / 3600000;
+    const sun = sunPosition(date);
 
-    projection.rotate([(utcHours - 12) * 15, -TILT, 0]);
+    // Midten af globussen er der, hvor det er middag (som på uret omkring)
+    projection.rotate([(sun.utcHours - 12) * 15, -TILT, 0]);
+
     paths.attr('d', geoPath);
     graticule.attr('d', geoPath);
+
+    // Mørkets midtpunkt er det modsatte sted af solen
+    const antiLon = ((sun.lon + 180 + 540) % 360) - 180;
+    nightCircle.center([antiLon, -sun.lat]);
+    nightPaths.attr('d', r => geoPath(nightCircle.radius(r)()));
+
+    // Prikken forsvinder af sig selv, når stedet er på bagsiden af globussen
+    youRing.attr('d', ringPath(youGeo));
+    youDot.attr('d', dotPath(youGeo));
   }
 
   // Live-tid eller tidsforløb (en hel dag på ca. 20 sekunder)
