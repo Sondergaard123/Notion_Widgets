@@ -32,10 +32,20 @@ body {
   text-transform: uppercase;
 }
 
-.hint {
-  margin-top: 4px;
-  font-size: 12px;
-  color: #777;
-  text-transform: none;
-  letter-spacing: 0.05em;
+/* globussen */
+.sphere {
+  fill: #222;
+  stroke: #333;
+  stroke-width: 1;
+}
+
+.graticule {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 0.5;
+}
+
+.country {
+  stroke: #191919;
+  stroke-width: 0.3;
 }
