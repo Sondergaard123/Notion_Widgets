@@ -54,6 +54,7 @@ html {
   font-size: 1.5em;
   font-weight: bold;
   display: flex;
+  align-items: center;
 }
 .map-box.country-data .col {
   margin: auto;
@@ -75,6 +76,12 @@ html {
 }
 .map-box.country-data .capital {
   font-size: 75%;
+}
+
+.flag-img {
+  display: block;
+  height: 26px;
+  border-radius: 3px;
 }
 
 .angular-leaflet-map {
