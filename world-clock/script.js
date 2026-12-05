@@ -2,7 +2,7 @@
 
 /* Idéen: .viz-containeren indeholder
 - en donut, der viser døgnets timer
-- verdenskortet, roteret så Antarktis ligger i midten
+- en roterende globus, hvor midten viser, hvor det er middag lige nu
 */
 const viz = d3.select('.viz');
 
@@ -13,11 +13,6 @@ const svg = viz
   .append('svg')
   .attr('viewBox', `0 0 ${size + (margin * 2)} ${size + (margin * 2)}`)
   .style('cursor', 'pointer');
-
-// lille tekst under uret, der fortæller hvilken tilstand det er i
-const hint = viz
-  .append('div')
-  .attr('class', 'hint');
 
 /* Gradienter til donut og tekst
    (skift fra dag til nat midt i figuren) */
@@ -143,7 +138,7 @@ center
   })
   .attr('dy', 15);
 
-// VERDENSKORT
+// GLOBUS
 const urlTsv = 'https://cdn.jsdelivr.net/npm/world-atlas@1.1.4/world/110m.tsv';
 const urlTopojson = 'https://cdn.jsdelivr.net/npm/world-atlas@1.1.4/world/110m.json';
 
@@ -162,23 +157,43 @@ Promise.all([
 
   const countries = topojson.feature(json, json.objects.countries);
 
-  // Projektion centreret i midten af figuren (Antarktis i midten)
+  // Ortografisk projektion = en rigtig globus set udefra
+  const TILT = 25; // hvor mange grader nordpå man kigger på globussen fra
   const projection = d3
-    .geoAzimuthalEquidistant()
-    .scale(size / 7)
-    .translate([size / 2, size / 2]);
+    .geoOrthographic()
+    .scale(size / 2 - 42)
+    .translate([size / 2, size / 2])
+    .clipAngle(90);
 
   const geoPath = d3.geoPath().projection(projection);
 
-  const paths = group
+  const globe = group.append('g');
+
+  // havet (kuglen)
+  globe
+    .append('path')
+    .datum({ type: 'Sphere' })
+    .attr('class', 'sphere')
+    .attr('d', geoPath);
+
+  // fint net af længde- og breddegrader
+  const graticule = globe
+    .append('path')
+    .datum(d3.geoGraticule10())
+    .attr('class', 'graticule');
+
+  // landene
+  const paths = globe
     .append('g')
     .selectAll('path')
     .data(countries.features)
     .enter()
     .append('path')
+    .attr('class', 'country')
     .attr('fill', d => `hsl(${360 / continentsArray.length * continentsArray.findIndex(continent => continent === continents[d.id])}, 90%, 80%)`);
 
-  // Tegn kortet for et givent tidspunkt (millisekunder)
+  // Tegn globussen for et givent tidspunkt (millisekunder)
+  // Midten af globussen er det sted, hvor solen står højest (det er middag)
   function draw(time) {
     const date = new Date(time);
     const utcHours = date.getUTCHours()
@@ -186,8 +201,9 @@ Promise.all([
       + date.getUTCSeconds() / 3600
       + date.getUTCMilliseconds() / 3600000;
 
-    projection.rotate([utcHours * 360 / 24 + 180, 90, 0]);
+    projection.rotate([(utcHours - 12) * 15, -TILT, 0]);
     paths.attr('d', geoPath);
+    graticule.attr('d', geoPath);
   }
 
   // Live-tid eller tidsforløb (en hel dag på ca. 20 sekunder)
@@ -197,18 +213,11 @@ Promise.all([
   let lastTick = performance.now();
   let lastDraw = 0;
 
-  function updateHint() {
-    hint.text(speed === 1 ? 'LIVE · klik for tidsforløb' : 'TIDSFORLØB · klik for live');
-  }
-
   svg.on('click', () => {
     speed = speed === 1 ? TIMELAPSE_SPEED : 1;
     if (speed === 1) simTime = Date.now();
     lastDraw = 0;
-    updateHint();
   });
-
-  updateHint();
 
   d3.timer(() => {
     const now = performance.now();
