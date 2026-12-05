@@ -5,8 +5,11 @@
     <link rel="stylesheet" href="./style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pen</title>
+    <style>
+      html { background: #191919; }
+    </style>
   </head>
-  <body style="margin: 0; height: 100vh; background: #000; display: grid; place-items: center; overflow: hidden;">
+  <body style="margin: 0; height: 100vh; background: #191919; display: grid; place-items: center; overflow: hidden;">
     <svg viewBox="0 -.1 25.25 5.5" width="100vw">
       <defs>
         <path id="eyes" d="m 1 2 h 3" stroke-linecap="round" stroke-dasharray="0 2" />
@@ -30,7 +33,7 @@
           <use href="#eyes" stroke="#fff" stroke-width="1.25">
             <animateTransform attributeName="transform" type="translate" values="-.375 0; .375 0; .375 0; -.375 0; -.375 0" keyTimes="0; .1; .5; .6; 1" dur="4" repeatCount="indefinite" />
           </use>
-          <use href="#eyes" stroke="#000" stroke-width=".675">
+          <use href="#eyes" stroke="#191919" stroke-width=".675">
             <animateTransform attributeName="transform" type="translate" values="-.6 0; .6 0; .6 0; -.6 0; -.6 0" keyTimes="0; .1; .5; .6; 1" dur="4" repeatCount="indefinite" />
           </use>
         </g>
@@ -68,13 +71,3 @@
         <g transform="translate(16 0)">
           <use href="#sprite" stroke="#f00" />
           <use href="#spook" />
-        </g>
-        <g transform="translate(21 0)">
-          <use href="#sprite" stroke="#f88" />
-          <use href="#spook" />
-        </g>
-      </g>
-    
-    </svg>
-  </body>
-</html>
