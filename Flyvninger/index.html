@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Globe</title>
+  <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+  <div class="stage" id="stage"></div>
+
+  <div class="stats">
+    <div class="stat"><span class="num" id="n-countries">0</span><span class="lbl">lande</span></div>
+    <div class="stat"><span class="num" id="n-continents">0</span><span class="lbl">kontinenter</span></div>
+    <div class="stat"><span class="num" id="n-trips">0</span><span class="lbl">rejser</span></div>
+    <div class="stat dream"><span class="num" id="n-dreams">0</span><span class="lbl">drømme</span></div>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot home"></i>Hjem</span>
+    <span><i class="dot visited"></i>Besøgt</span>
+    <span><i class="dot dream"></i>Drømmerejse</span>
+  </div>
+
+  <div class="label" id="label"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/topojson@3.0.2/dist/topojson.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@5.9.7/dist/d3.min.js"></script>
+  <script src="./script.js?v=1"></script>
+</body>
+</html>
