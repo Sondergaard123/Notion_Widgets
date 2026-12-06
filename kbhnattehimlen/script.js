@@ -39,10 +39,10 @@ const proj = d3.geoAzimuthalEquidistant().clipAngle(90).reflectX(true);
 const gpath = d3.geoPath(proj, ctx);
 const obs = new Astronomy.Observer(PLACE.lat, PLACE.lon, 0);
 
-const zenithTop = d3.scaleLinear().domain([-18, -12, -6, 0, 6])
-  .range(['#03050c', '#070d24', '#1a2a5e', '#3d6bb0', '#5a8fd0']).clamp(true);
-const horizonCol = d3.scaleLinear().domain([-18, -9, -3, 2, 8])
-  .range(['#0a1230', '#1e2660', '#c9683f', '#a9cdf0', '#a9cdf0']).clamp(true);
+const zenithTop = d3.scaleLinear().domain([-18, 0])
+  .range(['#02040a', '#060b1c']).clamp(true);
+const horizonCol = d3.scaleLinear().domain([-18, -6, 0, 10])
+  .range(['#0b1330', '#1c2660', '#4a3a68', '#2e4a86']).clamp(true);
 const starColor = d3.interpolateRgbBasis(['#9bb0ff', '#ffffff', '#ffd9a0', '#ff9a5c']);
 
 let W, H, R, cx, cy, dpr;
@@ -153,7 +153,7 @@ function glow(x, y, r, color, a) {
 function draw(t) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  const night = Math.min(1, Math.max(0.1, (-sunAlt + 1) / 12));
+  const night = 1; // stjernekort: himlen er altid mørk, så du kan se stjernerne
 
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
@@ -224,7 +224,8 @@ function draw(t) {
   ctx.restore();
 
   // ring med kompas
-  ctx.beginPath(); ctx.arc(cx, cy, R + 26, 0, 7); ctx.arc(cx, cy, R + 3, 0, 7, true);
+  ctx.beginPath(); ctx.arc(cx, cy, R + 26, 0, Math.PI * 2);
+  ctx.moveTo(cx + R + 3, cy); ctx.arc(cx, cy, R + 3, 0, Math.PI * 2, true);
   ctx.fillStyle = '#202228'; ctx.fill();
   for (let i = 0; i < 72; i++) {
     const a = (i * 5 * Math.PI) / 180, big = i % 9 === 0, r0 = R + (big ? 6 : 8), r1 = R + 12;
