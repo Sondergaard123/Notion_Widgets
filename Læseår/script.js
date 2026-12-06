@@ -1,119 +1,176 @@
-:root {
-  --bg: #191919; /* Notions mørke tema – skift til #ffffff for lyst */
-  --card: #202020;
-  --border: #2f2f2f;
-  --text: rgba(255, 255, 255, 0.92);
-  --muted: #8b8b8b;
-  --gold: #f5b942;
-  --good: #3ddc97;
-  --bad: #ff8a7a;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html, body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-}
-.app { max-width: 1000px; margin: 0 auto; padding: 18px 16px 40px; }
+// ===== ÆNDR HER: mål, bøger og hvad du læser nu =====
+const GOALS = { books: 18, pages: 6000 };
+const YEAR = new Date().getFullYear();   // skriv fx 2026, hvis du vil låse året
 
-.top { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-h1 { margin: 0; font-size: 30px; letter-spacing: -0.01em; }
-h1 span { color: var(--gold); }
-.pace { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-.pace b.good { color: var(--good); }
-.pace b.bad { color: var(--bad); }
-.pace b.ok { color: var(--text); }
-.reading { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
-.reading b { color: var(--text); }
-.reading .bar { width: 110px; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 9px; overflow: hidden; }
-.reading .bar i { display: block; height: 100%; background: var(--gold); border-radius: 9px; animation: grow 1.4s cubic-bezier(.2, .8, .2, 1); }
+const BOOKS = [
+  { title: 'Sapiens', author: 'Yuval Noah Harari', pages: 512, finished: '2026-01-12', genre: 'Sagprosa', rating: 5, note: 'Eksempel – erstat med dine egne' },
+  { title: 'Atomic Habits', author: 'James Clear', pages: 320, finished: '2026-01-29', genre: 'Selvudvikling', rating: 4, note: '' },
+  { title: '1984', author: 'George Orwell', pages: 328, finished: '2026-02-09', genre: 'Klassiker', rating: 5, note: '' },
+  { title: 'Den lille prins', author: 'Antoine de Saint-Exupéry', pages: 96, finished: '2026-02-14', genre: 'Klassiker', rating: 5, note: '' },
+  { title: 'Dune', author: 'Frank Herbert', pages: 612, finished: '2026-03-11', genre: 'Sci-fi', rating: 5, note: '' },
+  { title: 'Hobbitten', author: 'J.R.R. Tolkien', pages: 310, finished: '2026-03-25', genre: 'Fantasy', rating: 4, note: '' },
+  { title: 'Educated', author: 'Tara Westover', pages: 352, finished: '2026-04-08', genre: 'Biografi', rating: 4, note: '' },
+  { title: 'Kafka på stranden', author: 'Haruki Murakami', pages: 505, finished: '2026-05-17', genre: 'Roman', rating: 4, note: '' },
+  { title: 'Project Hail Mary', author: 'Andy Weir', pages: 476, finished: '2026-06-20', genre: 'Sci-fi', rating: 5, note: '' },
+  { title: 'Deep Work', author: 'Cal Newport', pages: 304, finished: '2026-07-04', genre: 'Selvudvikling', rating: 3, note: '' },
+  { title: 'Sofies verden', author: 'Jostein Gaarder', pages: 544, finished: '2026-08-15', genre: 'Roman', rating: 4, note: '' },
+  { title: 'Animal Farm', author: 'George Orwell', pages: 112, finished: '2026-09-02', genre: 'Klassiker', rating: 4, note: '' },
+  { title: 'Mand ved navn Ove', author: 'Fredrik Backman', pages: 336, finished: '2026-11-05', genre: 'Roman', rating: 5, note: '' },
+];
 
-.rings { display: flex; gap: 18px; }
-.ring { --c: var(--c0); position: relative; width: 128px; text-align: center; }
-.ring.done { --c: var(--gold); }
-.ring svg { width: 128px; height: 128px; display: block; }
-.ring .tr { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 9; }
-.ring .bar { fill: none; stroke: var(--c); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 314.16; stroke-dashoffset: 314.16; transition: stroke-dashoffset 1.4s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 0 5px var(--c)); }
-.ring .mid { position: absolute; top: 0; left: 0; width: 128px; height: 128px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.ring .mid b { font-size: 26px; }
-.ring .mid span { font-size: 11px; color: var(--muted); }
-.ring .cap { margin-top: 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+// Det, du læser lige nu (skriv READING = null; hvis du ikke læser noget)
+const READING = { title: 'Dracula', author: 'Bram Stoker', pages: 418, read: 190, genre: 'Klassiker' };
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.chip { font: inherit; font-size: 12px; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 99px; padding: 5px 10px; cursor: pointer; }
-.chip i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: hsl(var(--h), 55%, 50%); }
-.chip em { font-style: normal; opacity: 0.6; margin-left: 3px; }
-.chip.on { color: var(--text); border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.06); }
+// ===== Herfra behøver du ikke ændre noget =====
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(n).toLocaleString('da-DK');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; };
+  const gOf = b => (b.genre || '').trim() || 'Andet';
+  const gi = new Map();
+  const hue = g => { if (!gi.has(g)) gi.set(g, gi.size); return (gi.get(g) * 137.5 + 12) % 360; };
+  const bw = p => Math.max(17, Math.min(72, 12 + p * 0.075));
+  const C = 314.16;
 
-/* reolen */
-.case { position: relative; background: linear-gradient(#1b1a19, #141312); border: 10px solid #4a3626; border-radius: 8px; box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7), 0 14px 40px rgba(0, 0, 0, 0.45); }
-.case::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% -15%, rgba(255, 200, 120, 0.12), transparent 62%); }
-.row { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 184px; padding: 0 22px; }
-.board { height: 14px; background: linear-gradient(#6a4e37, #4a3626 60%, #3b2b1f); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+  const books = BOOKS.map((b, i) => {
+    const [y, m, d] = b.finished.split('-').map(Number);
+    return Object.assign({}, b, { id: 'b' + i, date: new Date(y, m - 1, d) });
+  }).filter(b => b.date.getFullYear() === YEAR).sort((a, b) => a.date - b.date);
+  books.forEach(b => hue(gOf(b)));
+  if (READING) hue(gOf(READING));
 
-.book {
-  appearance: none; border: 0; padding: 0; margin: 0; font: inherit; cursor: pointer;
-  position: relative; flex: none; width: var(--w); height: var(--h);
-  background: linear-gradient(90deg, hsl(var(--hue), 48%, calc(var(--l) - 11%)) 0%, hsl(var(--hue), 50%, var(--l)) 30%, hsl(var(--hue), 52%, calc(var(--l) + 7%)) 52%, hsl(var(--hue), 48%, calc(var(--l) - 6%)) 80%, hsl(var(--hue), 46%, calc(var(--l) - 14%)) 100%);
-  border-radius: 2px 2px 1px 1px;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset -1px 0 0 rgba(0, 0, 0, 0.25), 2px 0 5px rgba(0, 0, 0, 0.45);
-  transition: transform 0.28s cubic-bezier(.2, .9, .3, 1.3), opacity 0.25s, filter 0.25s;
-}
-.book::before, .book::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: rgba(255, 255, 255, 0.32); }
-.book::before { top: 11px; }
-.book::after { bottom: 11px; }
-.book.gold::before, .book.gold::after { background: #f5d27a; box-shadow: 0 0 5px rgba(245, 210, 122, 0.6); }
-.book:hover, .book:focus-visible { transform: translateY(-14px) rotate(-1.5deg); outline: none; z-index: 4; }
-.book .t { position: absolute; left: 0; right: 0; top: 22px; bottom: 22px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.book .t span { writing-mode: vertical-rl; max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(9px, calc(var(--w) * 0.28), 12.5px); font-weight: 600; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); }
-.book.reading { transform-origin: bottom right; transform: rotate(-12deg); z-index: 3; animation: glow 3s ease-in-out infinite; }
-.book.reading:hover { transform: rotate(-12deg) translateY(-8px); }
-.book.dim { opacity: 0.2; filter: saturate(0.2); }
+  const now = new Date(), start = new Date(YEAR, 0, 1), end = new Date(YEAR + 1, 0, 1);
+  const frac = Math.max(0, Math.min(1, (now - start) / (end - start)));
+  const days = (end - start) / 864e5;
+  const n = books.length;
+  const pages = books.reduce((s, b) => s + b.pages, 0);
+  const rd = !!(READING && READING.title);
 
-.ghost { flex: none; width: var(--w); height: var(--h); padding-top: 10px; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.22); border: 1.5px dashed rgba(255, 255, 255, 0.14); border-radius: 3px; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 6px, transparent 6px 12px); }
+  // ---------- Overskrift og skema ----------
+  $('year').textContent = YEAR;
+  const diff = n - GOALS.books * frac, k = Math.round(Math.abs(diff));
+  let pace, cls = 'ok';
+  if (n >= GOALS.books) { pace = '🎉 Årets bogmål er nået!'; cls = 'good'; }
+  else if (frac >= 1) { pace = n + ' af ' + GOALS.books + ' bøger i alt'; cls = 'bad'; }
+  else if (Math.abs(diff) < 0.5) pace = 'Lige på skemaet';
+  else { pace = k + ' ' + (k === 1 ? 'bog' : 'bøger') + (diff > 0 ? ' foran skema' : ' bagud'); cls = diff > 0 ? 'good' : 'bad'; }
+  $('pace').innerHTML = '<b class="' + cls + '">' + pace + '</b>' + (frac < 1 ? ' · ' + Math.ceil((end - now) / 864e5) + ' dage tilbage' : '');
 
-.intro .book, .intro .ghost { animation: drop 0.6s cubic-bezier(.2, .9, .3, 1.2) backwards; animation-delay: calc(var(--i) * 45ms); }
-.intro .book.reading { animation: fade 0.6s backwards, glow 3s ease-in-out infinite; animation-delay: calc(var(--i) * 45ms), 0s; }
-.note { margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
+  if (rd) {
+    const p = Math.round(READING.read / READING.pages * 100);
+    $('reading').innerHTML = '<span>📖 Læser nu</span><b>' + esc(READING.title) + '</b><div class="bar"><i style="width:' + p + '%"></i></div><span>' + p + ' %</span>';
+  }
 
-.tip { position: fixed; left: 0; top: 0; z-index: 50; width: 230px; padding: 12px 14px; background: rgba(37, 37, 37, 0.97); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; pointer-events: none; }
-.tip.show { opacity: 1; transform: none; }
-.tt { font-size: 16px; font-weight: 700; }
-.ta { font-size: 13px; color: var(--muted); }
-.tm { margin-top: 6px; font-size: 12px; }
-.ts { margin-top: 4px; color: var(--gold); letter-spacing: 2px; }
-.tb { height: 5px; margin-top: 7px; background: rgba(255, 255, 255, 0.1); border-radius: 9px; overflow: hidden; }
-.tb i { display: block; height: 100%; background: var(--gold); }
-.tn { margin-top: 6px; font-size: 12px; color: var(--muted); font-style: italic; }
-.tc { display: inline-block; margin-top: 8px; padding: 2px 9px; font-size: 11px; font-weight: 600; color: #fff; border-radius: 99px; background: hsl(var(--h), 45%, 38%); }
+  // ---------- Ringe ----------
+  $('rings').innerHTML = [['Bøger', n, GOALS.books, '#f5b942'], ['Sider', pages, GOALS.pages, '#7fb5ff']].map(([l, v, g, c]) =>
+    '<div class="ring' + (v >= g ? ' done' : '') + '" style="--c0:' + c + '"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="50"/>' +
+    '<circle class="bar" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" data-p="' + Math.min(1, v / g) + '"/></svg>' +
+    '<div class="mid"><b data-v="' + v + '">0</b><span>af ' + fmt(g) + '</span></div><div class="cap">' + l + '</div></div>').join('');
+  setTimeout(() => {
+    document.querySelectorAll('.ring .bar').forEach(e => { e.style.strokeDashoffset = C * (1 - e.dataset.p); });
+    document.querySelectorAll('.mid b').forEach(e => {
+      const to = +e.dataset.v, t0 = performance.now();
+      const f = t => { const p = Math.min(1, (t - t0) / 1400); e.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+  }, 60);
 
-.months, .cards { margin-top: 26px; }
-.months h3 { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
-.m { text-align: center; }
-.stack { height: 120px; display: flex; flex-direction: column-reverse; gap: 2px; overflow: hidden; padding: 0 3px; }
-.stack i { display: block; flex: none; height: var(--hg); border-radius: 2px; background: linear-gradient(90deg, hsl(var(--hue), 48%, 36%), hsl(var(--hue), 52%, 48%) 50%, hsl(var(--hue), 46%, 34%)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15); }
-.m .cnt { height: 18px; padding-top: 4px; font-size: 12px; font-weight: 700; }
-.m .lbl { padding-top: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-top: 1px solid var(--border); }
-.m.now .lbl { color: var(--gold); border-top-color: var(--gold); }
-.m.fut { opacity: 0.35; }
+  // ---------- Genre-filter ----------
+  let sel = null;
+  const gc = new Map();
+  books.forEach(b => gc.set(gOf(b), (gc.get(gOf(b)) || 0) + 1));
+  $('chips').innerHTML = '<button class="chip on" data-g="">Alle <em>' + n + '</em></button>' +
+    [...gc].sort((a, b) => b[1] - a[1]).map(([g, c]) => '<button class="chip" data-g="' + esc(g) + '" style="--h:' + hue(g) + '"><i></i>' + esc(g) + ' <em>' + c + '</em></button>').join('');
+  function filter() {
+    document.querySelectorAll('.book').forEach(e => e.classList.toggle('dim', !!sel && e.dataset.g !== sel));
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', (c.dataset.g || null) === sel));
+  }
+  $('chips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    const g = c.dataset.g; sel = (g === '' || g === sel) ? null : g; filter();
+  });
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-width: 0; }
-.card .k { margin-top: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.card .v { margin-top: 4px; font-size: 20px; font-weight: 700; text-transform: capitalize; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .s { margin-top: 2px; font-size: 12px; color: var(--muted); }
+  // ---------- Reolen ----------
+  function cell(it) {
+    if (it.k === 'g') return '<div class="ghost" style="--w:' + it.w + 'px;--h:' + (120 + (it.num * 37) % 40) + 'px;--i:' + it.i + '" title="Bog nr. ' + it.num + '">' + it.num + '</div>';
+    const b = it.k === 'r' ? Object.assign({}, READING, { id: 'r', rd: 1 }) : it.b;
+    const h = it.k === 'r' ? 158 : 118 + Math.round(hash(b.title + (b.author || '')) * 52);
+    const hu = (hue(gOf(b)) + hash(b.title) * 16 - 8).toFixed(0), l = 36 + Math.round(hash(b.title + 'l') * 14);
+    return '<button class="book' + (b.rd ? ' reading' : '') + (b.rating === 5 ? ' gold' : '') + '" data-id="' + b.id + '" data-g="' + esc(gOf(b)) +
+      '" style="--w:' + it.w + 'px;--h:' + h + 'px;--hue:' + hu + ';--l:' + l + '%;--i:' + it.i + '"><span class="t"><span>' + esc(b.title) + '</span></span></button>';
+  }
 
-@keyframes drop { from { transform: translateY(-130px) rotate(-5deg); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes fade { from { opacity: 0; } }
-@keyframes grow { from { width: 0; } }
-@keyframes glow { 50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 0 16px rgba(245, 185, 66, 0.5); } }
+  function shelf() {
+    const host = $('case'), avail = (host.clientWidth || 800) - 44;
+    const items = books.map((b, i) => ({ k: 'b', b, i, w: bw(b.pages) }));
+    if (rd) items.push({ k: 'r', i: n, w: bw(READING.pages) });
+    const used0 = n + (rd ? 1 : 0);
+    const slots = Math.min(60, Math.max(0, GOALS.books - used0));
+    const left = GOALS.pages - pages - (rd ? READING.pages : 0);
+    const gw = bw(slots && left > 0 ? Math.max(80, left / slots) : 80);
+    for (let s = 0; s < slots; s++) items.push({ k: 'g', w: gw, i: used0 + s, num: used0 + s + 1 });
+    const rows = [[]]; let used = 0;
+    items.forEach(it => {
+      if (used + it.w + 2 > avail && rows[rows.length - 1].length) { rows.push([]); used = 0; }
+      rows[rows.length - 1].push(it); used += it.w + 2;
+    });
+    while (rows.length < 2) rows.push([]);
+    host.innerHTML = rows.map(r => '<div class="row">' + r.map(cell).join('') + '</div><div class="board"></div>').join('');
+    filter();
+  }
+  shelf();
+  setTimeout(() => document.querySelector('.app').classList.remove('intro'), 2200);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(shelf, 150); });
 
-@media (max-width: 560px) {
-  h1 { font-size: 24px; }
-  .ring, .ring svg, .ring .mid { width: 104px; }
-  .ring svg, .ring .mid { height: 104px; }
-  .strip { gap: 3px; }
-}
+  // ---------- Info ved hover ----------
+  const tip = $('tip');
+  $('case').addEventListener('mouseover', e => {
+    const el = e.target.closest('.book'); if (!el) return;
+    const b = el.dataset.id === 'r' ? Object.assign({}, READING, { rd: 1 }) : books.find(x => x.id === el.dataset.id);
+    const p = b.rd ? Math.round(b.read / b.pages * 100) : 0;
+    const meta = b.rd ? b.read + ' / ' + b.pages + ' sider · ' + p + ' %' : fmt(b.pages) + ' sider · ' + b.date.toLocaleDateString('da-DK', { day: 'numeric', month: 'long' });
+    const r5 = b.rating || 0;
+    tip.innerHTML = '<div class="tt">' + esc(b.title) + '</div><div class="ta">' + esc(b.author) + '</div><div class="tm">' + meta + '</div>' +
+      (b.rd ? '<div class="tb"><i style="width:' + p + '%"></i></div>' : '<div class="ts">' + '★'.repeat(r5) + '☆'.repeat(5 - r5) + '</div>') +
+      (b.note ? '<div class="tn">' + esc(b.note) + '</div>' : '') + '<span class="tc" style="--h:' + hue(gOf(b)) + '">' + esc(gOf(b)) + '</span>';
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = (r.top - h - 20 < 8 ? r.bottom + 10 : r.top - h - 20) + 'px';
+    tip.classList.add('show');
+  });
+  $('case').addEventListener('mouseout', e => {
+    const el = e.target.closest('.book');
+    if (el && !el.contains(e.relatedTarget)) tip.classList.remove('show');
+  });
+
+  // ---------- Måned for måned ----------
+  const mn = new Intl.DateTimeFormat('da-DK', { month: 'short' });
+  const cy = now.getFullYear(), nm = YEAR === cy ? now.getMonth() : -1;
+  $('months').innerHTML = '<h3>Måned for måned</h3><div class="strip">' + Array.from({ length: 12 }, (_, m) => {
+    const l = books.filter(b => b.date.getMonth() === m);
+    const fut = YEAR > cy || (YEAR === cy && m > nm);
+    return '<div class="m' + (m === nm ? ' now' : '') + (fut ? ' fut' : '') + '"><div class="stack">' +
+      l.map(b => '<i title="' + esc(b.title) + '" style="--hue:' + hue(gOf(b)) + ';--hg:' + Math.round(6 + b.pages / 45) + 'px"></i>').join('') +
+      '</div><div class="cnt">' + (l.length || '') + '</div><div class="lbl">' + mn.format(new Date(YEAR, m, 1)).replace('.', '') + '</div></div>';
+  }).join('') + '</div>';
+
+  // ---------- Statistik ----------
+  const mc = Array(12).fill(0);
+  books.forEach(b => mc[b.date.getMonth()]++);
+  const fav = [...gc].sort((a, b) => b[1] - a[1])[0];
+  const bm = mc.indexOf(Math.max.apply(null, mc));
+  const th = books.reduce((a, b) => (!a || b.pages > a.pages ? b : a), null);
+  const rated = books.filter(b => b.rating);
+  const ar = rated.length ? rated.reduce((s, b) => s + b.rating, 0) / rated.length : 0;
+  const pj = frac >= 1 || frac < 0.03 ? 1 : 1 / frac;
+  const cards = [
+    ['📖', 'Sider læst', fmt(pages), fmt(pages / Math.max(1, frac * days)) + ' sider om dagen'],
+    ['📚', 'Gns. pr. bog', n ? fmt(pages / n) + ' sider' : '–', ar ? '★ ' + ar.toFixed(1).replace('.', ',') + ' i snit' : ''],
+    ['🏆', 'Tykkeste bog', th ? esc(th.title) : '–', th ? fmt(th.pages) + ' sider' : ''],
+    ['❤️', 'Favoritgenre', fav ? esc(fav[0]) : '–', fav ? fav[1] + ' bøger' : ''],
+    ['📅', 'Bedste måned', n ? new Intl.DateTimeFormat('da-DK', { month: 'long' }).format(new Date(YEAR, bm, 1)) : '–', n ? mc[bm] + ' bøger' : ''],
+    ['🔮', 'Prognose', Math.round(n * pj) + ' bøger', '≈ ' + fmt(pages * pj) + ' sider ved årets slut'],
+  ];
+  $('cards').innerHTML = cards.map(c => '<div class="card"><div>' + c[0] + '</div><div class="k">' + c[1] + '</div><div class="v">' + c[2] + '</div><div class="s">' + c[3] + '</div></div>').join('');
+})();
