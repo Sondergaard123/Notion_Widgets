@@ -1,283 +1,268 @@
 
-/* =================================
+/* =========================================
    NORDISK FILM BIOGRAFER
-   Cinema listings – Version 2
-================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
-
-:root {
-  --notion-bg: #191919;
-  --text: #f5f2ed;
-  --muted: #aaa6a0;
-  --line: rgba(255, 255, 255, 0.13);
-}
+   Original cinema board design – V3
+========================================= */
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  background: #000;
+}
+
 body {
   margin: 0;
-  padding: 28px;
-  background: var(--notion-bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  padding: 18px 4.5%;
+  min-height: 100vh;
+  background: #000;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.cinema-container {
+/* THREE-COLUMN LAYOUT */
+
+.cinema {
   width: 100%;
-  max-width: 1050px;
+  max-width: 1650px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px;
+  align-items: start;
 }
 
-/* HEADER */
+/* BOARD STRUCTURE */
 
-.page-header {
-  text-align: center;
-  margin-bottom: 36px;
-}
+.board {
+  --accent: #ff0808;
+  --paper: #ffffcf;
+  --heading: #ffffcf;
+  --sign-bg: #ffffcf;
+  --sign-text: #000;
 
-.eyebrow {
-  margin: 0 0 9px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: #c9c4bd;
-}
-
-.page-header h1 {
-  margin: 0;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 700;
-  letter-spacing: -1px;
-}
-
-.header-subtitle {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 0.5px;
-}
-
-/* SCREEN CARDS */
-
-.screen {
   position: relative;
-  overflow: hidden;
-  margin-bottom: 22px;
-  padding: 25px 28px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #222222;
-}
-
-/* SCREEN 1 – CLASSIC RED */
-
-.screen-one {
-  border-top: 3px solid #b83232;
-}
-
-.screen-one .screen-label {
-  color: #e16b63;
-}
-
-.screen-one .showtimes span {
-  border-color: rgba(190, 60, 55, 0.5);
-  background: rgba(190, 60, 55, 0.12);
-}
-
-/* SCREEN 2 – MONOCHROME */
-
-.screen-two {
-  background: #202020;
-  border-top: 3px solid #dedbd5;
-}
-
-.screen-two .screen-label {
-  color: #d3d0ca;
-}
-
-.screen-two .showtimes span {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.07);
-}
-
-/* SCREEN 3 – GOLD */
-
-.screen-three {
-  background: #201e19;
-  border: 1px solid rgba(201, 164, 91, 0.35);
-  border-top: 3px solid #c9a45b;
-}
-
-.screen-three .screen-label {
-  color: #c9a45b;
-}
-
-.screen-three .screen-number {
-  color: rgba(201, 164, 91, 0.45);
-}
-
-.screen-three .showtimes span {
-  border-color: rgba(201, 164, 91, 0.4);
-  background: rgba(201, 164, 91, 0.1);
-  color: #e4c98f;
-}
-
-/* SCREEN HEADING */
-
-.screen-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 17px;
-  border-bottom: 1px solid var(--line);
-}
-
-.screen-label {
-  margin: 0 0 4px;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-}
-
-.screen-heading h2 {
-  margin: 0;
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.screen-number {
-  color: rgba(255, 255, 255, 0.2);
-  font-family: 'Playfair Display', serif;
-  font-size: 42px;
-  font-weight: 700;
-}
-
-/* MOVIE LIST */
-
-.movie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.movie:last-child {
-  border-bottom: none;
-}
-
-.movie-info {
+  padding-top: 164px;
   min-width: 0;
 }
 
-.movie-info h3 {
-  margin: 0 0 5px;
-  color: #f4f1ec;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.3;
+/* HANGING FRAME BEHIND THE SIGN */
+
+.hanging-frame {
+  position: absolute;
+  top: 0;
+  left: 3%;
+  width: 94%;
+  height: 174px;
+  border: 4px solid var(--accent);
+  border-bottom: none;
+  z-index: 2;
 }
 
-.movie-info p {
-  margin: 0;
-  color: #aaa6a0;
-  font-size: 12px;
-  font-weight: 500;
+.hanging-frame::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  right: 11px;
+  bottom: 0;
+  border: 3px solid var(--accent);
+  border-bottom: none;
 }
 
-.movie-info p span {
-  padding: 0 4px;
-  opacity: 0.6;
+/* TOP HANGER */
+
+.hanger {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 124px;
+  height: 75px;
+  border: 10px solid var(--accent);
+  border-bottom: none;
+  border-radius: 45px 45px 0 0;
+  background: var(--sign-bg);
 }
 
-/* SHOWTIMES */
+.hanger::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 76px;
+  border: 10px solid var(--accent);
+  border-radius: 28px 28px 0 0;
+  background: var(--sign-bg);
+}
 
-.showtimes {
+/* SCREEN SIGN */
+
+.sign {
+  position: absolute;
+  z-index: 3;
+  top: 58px;
+  left: 6%;
+  width: 88%;
+  height: 111px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 7px;
-  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 10px solid var(--accent);
+  border-radius: 31px 31px 0 0;
+  background: var(--sign-bg);
+  box-shadow: 0 0 0 3px #000;
 }
 
-.showtimes span {
-  display: inline-block;
-  min-width: 57px;
-  padding: 7px 9px;
-  border: 1px solid;
-  border-radius: 5px;
-  color: #f1e5e3;
-  font-size: 11px;
+.sign h1 {
+  margin: -3px 0 0;
+  color: var(--sign-text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3.2vw, 58px);
   font-weight: 700;
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+
+/* MAIN PAPER BOARD */
+
+.board-paper {
+  position: relative;
+  z-index: 4;
+  min-height: 590px;
+  border: 10px solid var(--accent);
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 65px,
+      rgba(0, 0, 0, 0.19) 66px,
+      transparent 68px
+    );
+  box-shadow: 0 0 0 2px #000;
+}
+
+/* ANGLED TOP EDGE */
+
+.board-paper::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  height: 10px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+}
+
+/* MOVIE ENTRIES */
+
+.movie {
+  min-height: 147px;
+  padding: 48px 10px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
   text-align: center;
-  letter-spacing: 0.2px;
+  overflow: hidden;
 }
 
-/* FOOTER */
-
-.page-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 30px;
-  padding: 14px 2px 4px;
-  border-top: 1px solid var(--line);
-  color: #77736e;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
+.movie h2 {
+  margin: 0 0 12px;
+  color: #000;
+  font-family: Impact, "Arial Narrow", Arial, sans-serif;
+  font-size: clamp(17px, 2.05vw, 36px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  text-shadow: 1px 2px 1px rgba(0, 0, 0, 0.12);
 }
 
-/* RESPONSIVE */
+.movie p {
+  margin: 0;
+  color: #000;
+  font-family: Impact, "Arial Narrow", Arial, sans-serif;
+  font-size: clamp(11px, 1.45vw, 25px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.12);
+}
 
-@media (max-width: 600px) {
+/* SCREEN 1 – RED */
+
+.board-red {
+  --accent: #ff0808;
+  --paper: #ffffcf;
+  --sign-bg: #ffffcf;
+  --sign-text: #000;
+}
+
+/* SCREEN 2 – GREY */
+
+.board-grey {
+  --accent: #929292;
+  --paper: #eeeeee;
+  --sign-bg: #eeeeee;
+  --sign-text: #000;
+}
+
+/* SCREEN 3 – YELLOW AND BLACK */
+
+.board-yellow {
+  --accent: #ffdc00;
+  --paper: #ffffcf;
+  --sign-bg: #000;
+  --sign-text: #ffdc00;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1050px) {
   body {
-    padding: 15px;
+    padding: 18px 3%;
   }
 
-  .page-header {
-    margin-bottom: 25px;
-  }
-
-  .screen {
-    padding: 20px 17px 8px;
-    margin-bottom: 15px;
-  }
-
-  .screen-heading h2 {
-    font-size: 25px;
-  }
-
-  .screen-number {
-    font-size: 34px;
+  .cinema {
+    gap: 22px;
   }
 
   .movie {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 11px;
-    padding: 15px 0;
+    padding-left: 5px;
+    padding-right: 5px;
   }
 
-  .movie-info h3 {
-    font-size: 15px;
+  .movie p {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 700px) {
+  .cinema {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 38px;
   }
 
-  .showtimes {
-    justify-content: flex-start;
+  .board {
+    padding-top: 164px;
   }
 
-  .showtimes span {
-    min-width: 55px;
+  .sign h1 {
+    font-size: 46px;
   }
 
-  .page-footer {
-    font-size: 8px;
-    letter-spacing: 1.2px;
+  .movie h2 {
+    font-size: 30px;
+  }
+
+  .movie p {
+    font-size: 20px;
+    white-space: normal;
   }
 }
