@@ -1,0 +1,99 @@
+/* Skift --bg, hvis baggrunden ikke passer til din Notion
+   (#191919 = mørkt tema, #ffffff = lyst tema) */
+:root {
+  --bg: #191919;
+  --card: #252525;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: #8b8b8b;
+  --gold: #f5b942;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.app { max-width: 620px; margin: 0 auto; padding: 14px 16px 24px; }
+
+.stats { display: flex; justify-content: center; gap: 28px; }
+.stats div { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.stats b { font-size: 24px; color: var(--gold); }
+.stats span { margin-top: 3px; font-size: 12px; color: var(--muted); }
+
+/* hjul */
+.wheel { position: relative; width: 100%; aspect-ratio: 1; }
+.wheel svg { width: 100%; height: 100%; display: block; }
+
+.ch { fill: #2a2d34; stroke: var(--bg); stroke-width: 0.25; cursor: pointer; transition: fill 0.25s; }
+.ch.on { fill: var(--c); }
+.ch:hover { fill: #fff; }
+
+.bk { fill: var(--c); stroke: var(--bg); stroke-width: 1; cursor: pointer; transition: opacity 0.3s; }
+.bk:hover { filter: brightness(1.3); }
+.bk.sel { stroke: #fff; stroke-width: 2; }
+
+.center {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 54%;
+  height: 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.pct { font-size: clamp(40px, 12vw, 68px); line-height: 1; letter-spacing: -0.02em; }
+.pct small { font-size: 0.4em; color: var(--muted); margin-left: 2px; }
+.center span { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.center em { margin-top: 14px; font-style: normal; font-size: 15px; font-weight: 600; }
+.center button { pointer-events: auto; margin-top: 8px; padding: 8px 14px; flex: none; font-size: 13px; }
+
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 4px 0 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
+
+/* panel */
+.card { padding: 14px; background: var(--card); border-radius: 10px; }
+.card h2 { margin: 0; font-size: 18px; }
+.hint { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 12px; }
+.cb { padding: 8px 0; font-size: 13px; }
+.cb.on { color: #101010; background: var(--c); }
+.cb.on:hover { filter: brightness(1.1); background: var(--c); }
+
+.row { display: flex; gap: 8px; margin-top: 12px; }
+button {
+  flex: 1;
+  padding: 9px 0;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  background: #333;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover { background: #3f3f3f; }
+
+.sync { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.sync summary { cursor: pointer; }
+.sync textarea {
+  width: 100%; margin-top: 8px; resize: none;
+  color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit;
+}
+.sync button { font-size: 13px; }
+#msg { margin: 6px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ch, .bk, button { transition: none; }
+}
