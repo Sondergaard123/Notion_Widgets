@@ -1,7 +1,8 @@
 
 /* =========================================
    NORDISK FILM BIOGRAFER
-   Original cinema board design – V3
+   Original cinema board design – V4
+   Notion dark mode background
 ========================================= */
 
 * {
@@ -9,14 +10,14 @@
 }
 
 html {
-  background: #000;
+  background: #191919;
 }
 
 body {
   margin: 0;
   padding: 18px 4.5%;
   min-height: 100vh;
-  background: #000;
+  background: #191919;
   color: #000;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -38,7 +39,6 @@ body {
 .board {
   --accent: #ff0808;
   --paper: #ffffcf;
-  --heading: #ffffcf;
   --sign-bg: #ffffcf;
   --sign-text: #000;
 
@@ -47,7 +47,7 @@ body {
   min-width: 0;
 }
 
-/* HANGING FRAME BEHIND THE SIGN */
+/* HANGING FRAME */
 
 .hanging-frame {
   position: absolute;
@@ -114,7 +114,7 @@ body {
   border: 10px solid var(--accent);
   border-radius: 31px 31px 0 0;
   background: var(--sign-bg);
-  box-shadow: 0 0 0 3px #000;
+  box-shadow: 0 0 0 3px #191919;
 }
 
 .sign h1 {
@@ -143,7 +143,7 @@ body {
       rgba(0, 0, 0, 0.19) 66px,
       transparent 68px
     );
-  box-shadow: 0 0 0 2px #000;
+  box-shadow: 0 0 0 2px #191919;
 }
 
 /* ANGLED TOP EDGE */
