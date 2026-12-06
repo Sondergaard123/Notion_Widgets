@@ -1,0 +1,265 @@
+/* Skift denne farve, hvis baggrunden ikke passer til din Notion
+   (#191919 = mørkt tema, #ffffff = lyst tema) */
+:root {
+  --bg: #191919;
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: #8b8b8b;
+  --visited: #3ddc97;
+  --dream: #f5b942;
+  --home: #ff4d5a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+.stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage svg:active {
+  cursor: grabbing;
+}
+
+/* globussen */
+.sphere {
+  fill: url(#sea);
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+
+.graticule {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 0.5;
+}
+
+.country {
+  fill: #343a45;
+  stroke: #1a1d23;
+  stroke-width: 0.4;
+}
+
+.country.homeland {
+  fill: rgba(255, 77, 90, 0.5);
+}
+
+.country.dream {
+  fill: rgba(245, 185, 66, 0.38);
+}
+
+.country.visited {
+  fill: var(--visited);
+  fill-opacity: 0.85;
+}
+
+/* flyruter */
+.arc-faint {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.arc-dream {
+  fill: none;
+  stroke: rgba(245, 185, 66, 0.4);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  pointer-events: none;
+}
+
+.arc-trail {
+  fill: none;
+  stroke: #8fe3ff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.plane {
+  fill: #ffffff;
+  stroke: #191919;
+  stroke-width: 0.6;
+  pointer-events: none;
+}
+
+/* prikker */
+.dot-visited {
+  fill: var(--visited);
+  stroke: #fff;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.dot-dream {
+  fill: var(--dream);
+  stroke: #fff;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.dream-ring {
+  fill: none;
+  stroke: var(--dream);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.ping {
+  fill: none;
+  stroke: var(--visited);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.home-dot {
+  fill: var(--home);
+  stroke: #fff;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.home-ring {
+  fill: none;
+  stroke: var(--home);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+/* statistik øverst til venstre */
+.stats {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.stat .num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--visited);
+}
+
+.stat.dream .num {
+  color: var(--dream);
+}
+
+.stat .lbl {
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* forklaring nederst til højre */
+.legend {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(37, 37, 37, 0.85);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.legend .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+
+.legend .dot.home { background: var(--home); }
+.legend .dot.visited { background: var(--visited); }
+.legend .dot.dream { background: var(--dream); }
+
+/* info om det sted, man holder musen over */
+.label {
+  position: fixed;
+  left: 16px;
+  bottom: 14px;
+  min-width: 140px;
+  padding: 10px 14px;
+  background: rgba(37, 37, 37, 0.92);
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.label.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.l-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.l-note {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.l-chip {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 99px;
+}
+
+.l-chip.visited {
+  color: #0d2a1e;
+  background: var(--visited);
+}
+
+.l-chip.dream {
+  color: #35260a;
+  background: var(--dream);
+}
