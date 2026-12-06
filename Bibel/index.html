@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibelhjul</title>
+  <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+  <main class="app">
+    <div class="stats" id="stats"></div>
+
+    <div class="wheel">
+      <svg id="svg" viewBox="0 0 600 600" aria-label="Alle bibelens kapitler"></svg>
+      <div class="center" id="center"></div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+    <section class="card" id="panel"></section>
+
+    <details class="sync">
+      <summary>Flyt data til en anden enhed</summary>
+      <textarea id="code" rows="3" placeholder="Kode vises her"></textarea>
+      <div class="row">
+        <button id="export">Hent kode</button>
+        <button id="import">Importér kode</button>
+      </div>
+      <p id="msg"></p>
+    </details>
+  </main>
+  <script src="./script.js?v=1"></script>
+</body>
+</html>
