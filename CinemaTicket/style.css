@@ -1,163 +1,272 @@
-$red: #e84c3d;
-$grey: #ecedef;
-$black: #343434;
 
-.cardWrap {
-  width: 27em;
-  margin: 3em auto;
-  color: #fff;
-  font-family: sans-serif;
+* {
+  box-sizing: border-box;
 }
 
-.card {
-  background: linear-gradient(to bottom, $black 0%, $red 26%, $grey 26%, $grey 100%);
-  height: 11em;
-  float: left;
+.ticket {
+  --red: #e84c3d;
+  --grey: #ecedef;
+  --dark: #343434;
+  --muted: #a2aeae;
+
   position: relative;
-  padding: 1em;
+  width: 100%;
+  max-width: 853px;
+  aspect-ratio: 853 / 416;
+  margin: 26px auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--grey);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.cardLeft {
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
-  width: 16em;
+/* HEADER */
+
+.ticket-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 26%;
+  background: linear-gradient(
+    to bottom,
+    var(--dark) 0%,
+    var(--red) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.8%;
 }
 
-.cardRight {
-  width: 6.5em;
-  border-left: .18em dashed #fff;
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
-  &:before,
-  &:after {
-    content: "";
-    position: absolute;
-    display: block;
-    width: .9em;
-    height: .9em;
-    background: #fff;
-    border-radius: 50%;
-    left: -.5em;
-  }
-  &:before {
-    top: -.4em;
-  }
-  &:after {
-  bottom: -.4em;
-  }
+.ticket-header h1 {
+  margin: 0;
+  font-size: clamp(18px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
-h1 {
-  font-size: 1.1em;
-  margin-top: 0;
-  span {
-    font-weight: normal;
-  }
+.ticket-header h1 span {
+  font-weight: 400;
 }
 
-.title, .name, .seat, .time {
-  text-transform: uppercase;
-  font-weight: normal;
-  h2 {
-    font-size: .9em;
-    color: #525252;
-    margin: 0;
-   }
-  span {
-    font-size: .7em;
-    color: #a2aeae;
-  }
-}
-
-.title {
-  margin: 2em 0 0 0;
-}
-
-.name, .seat {
-  margin: .7em 0 0 0;
-}
-
-.time {
-  margin: .7em 0 0 1em;
-}
-
-.seat, .time {
-  float: left;
-}
+/* EYE SYMBOL */
 
 .eye {
+  width: 65px;
+  height: 48px;
+  background: #fff;
+  border-radius: 50% / 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 9%;
   position: relative;
-  width: 2em;
-  height: 1.5em;
-  background: #fff;
-  margin: 0 auto;
-  border-radius: 1em/0.6em;
-  z-index: 1;
-  &:before, &:after {
-    content:"";
-    display: block;
-    position: absolute;
-    border-radius: 50%;
-  }
-  &:before {
-    width: 1em;
-    height: 1em;
-    background: $red;
-    z-index: 2;
-    left: 8px;
-    top: 4px;
-  }
-  &:after {
-  width: .5em;
-  height: .5em;
-  background: #fff;
-  z-index: 3;
-  left: 12px;
-  top: 8px;
-  }
 }
+
+.eye-pupil {
+  width: 32px;
+  height: 32px;
+  border: 8px solid var(--red);
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* LEFT SECTION */
+
+.ticket-left {
+  position: absolute;
+  top: 34%;
+  left: 3.8%;
+  width: 60%;
+  color: #525252;
+}
+
+.title h2,
+.name h2 {
+  margin: 0;
+  font-size: clamp(13px, 2.8vw, 30px);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.title span,
+.name span,
+.detail span {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(11px, 2.1vw, 23px);
+  text-transform: uppercase;
+  margin-top: 7px;
+}
+
+.name {
+  margin-top: 24px;
+}
+
+/* SEAT AND TIME */
+
+.details {
+  display: flex;
+  gap: 30px;
+  margin-top: 24px;
+}
+
+.detail h2 {
+  margin: 0;
+  color: #525252;
+  font-size: clamp(15px, 2.8vw, 30px);
+  font-weight: 700;
+}
+
+.detail span {
+  margin-top: 7px;
+}
+
+/* RIGHT SECTION */
+
+.ticket-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* LARGE SEAT NUMBER */
 
 .number {
+  position: absolute;
+  top: 37%;
   text-align: center;
   text-transform: uppercase;
-  h3 {
-    color: $red;
-    margin: .9em 0 0 0;
-    font-size: 2.5em;
-    
-  }
-  span {
-    display: block;
-    color: #a2aeae;
-  }
 }
 
+.number h3 {
+  margin: 0;
+  color: var(--red);
+  font-size: clamp(32px, 7.5vw, 82px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.number span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: clamp(13px, 3vw, 34px);
+}
+
+/* BARCODE */
+
 .barcode {
-  height: 2em;
-  width: 0;
-  margin: 1.2em 0 0 .8em;
-  box-shadow: 1px 0 0 1px $black,
-  5px 0 0 1px $black,
-  10px 0 0 1px $black,
-  11px 0 0 1px $black,
-  15px 0 0 1px $black,
-  18px 0 0 1px $black,
-  22px 0 0 1px $black,
-  23px 0 0 1px $black,
-  26px 0 0 1px $black,
-  30px 0 0 1px $black,
-  35px 0 0 1px $black,
-  37px 0 0 1px $black,
-  41px 0 0 1px $black,
-  44px 0 0 1px $black,
-  47px 0 0 1px $black,
-  51px 0 0 1px $black,
-  56px 0 0 1px $black,
-  59px 0 0 1px $black,
-  64px 0 0 1px $black,
-  68px 0 0 1px $black,
-  72px 0 0 1px $black,
-  74px 0 0 1px $black,
-  77px 0 0 1px $black,
-  81px 0 0 1px $black;
+  position: absolute;
+  bottom: 7.5%;
+  left: 22%;
+  width: 60%;
+  height: 16%;
+  background: repeating-linear-gradient(
+    to right,
+    var(--dark) 0px,
+    var(--dark) 4px,
+    transparent 4px,
+    transparent 8px,
+    var(--dark) 8px,
+    var(--dark) 10px,
+    transparent 10px,
+    transparent 13px
+  );
+}
+
+/* DASHED DIVIDER */
+
+.ticket-divider {
+  position: absolute;
+  top: 0;
+  left: 68%;
+  height: 100%;
+  border-left: 4px dashed #fff;
+}
+
+/* CIRCULAR CUT-OUTS */
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 29px;
+  height: 29px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.ticket-divider::before {
+  top: -14px;
+}
+
+.ticket-divider::after {
+  bottom: -14px;
+}
+
+/* SMALL SCREEN ADJUSTMENTS */
+
+@media (max-width: 500px) {
+  .ticket {
+    border-radius: 10px;
+  }
+
+  .ticket-header {
+    padding: 0 3.5%;
+  }
+
+  .eye {
+    width: 35px;
+    height: 27px;
+    margin-right: 8%;
+  }
+
+  .eye-pupil {
+    width: 18px;
+    height: 18px;
+    border-width: 5px;
+  }
+
+  .name {
+    margin-top: 12px;
+  }
+
+  .details {
+    gap: 15px;
+    margin-top: 12px;
+  }
+
+  .title span,
+  .name span,
+  .detail span {
+    margin-top: 3px;
+  }
+
+  .ticket-divider {
+    border-left-width: 2px;
+  }
+
+  .ticket-divider::before,
+  .ticket-divider::after {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ticket-divider::before {
+    top: -7px;
+  }
+
+  .ticket-divider::after {
+    bottom: -7px;
+  }
 }
