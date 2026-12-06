@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muskelkort</title>
+  <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+  <div class="app">
+    <section class="figure">
+      <div class="stats" id="stats"></div>
+      <svg id="body" viewBox="0 0 440 370" aria-label="Muskelkort forfra og bagfra"></svg>
+      <div class="views"><span>Forfra</span><span>Bagfra</span></div>
+    </section>
+
+    <aside class="side">
+      <div class="card" id="detail"></div>
+      <ul class="list" id="list"></ul>
+      <details class="sync">
+        <summary>Flyt data til en anden enhed</summary>
+        <textarea id="code" rows="3" placeholder="Kode vises her"></textarea>
+        <div class="row">
+          <button id="export">Hent kode</button>
+          <button id="import">Importér kode</button>
+        </div>
+        <p id="msg"></p>
+      </details>
+    </aside>
+  </div>
+  <script src="./script.js?v=1"></script>
+</body>
+</html>
