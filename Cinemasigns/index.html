@@ -1,66 +1,184 @@
 
-<div class="screenboard">
-  <h1 class="screenboard-screenname">Screen 1</h1>
-  <ul class="movielist">
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Titanic</span></div>
-      <div class="movielist-movie-desc"><span>Drama / Romance - 14:00 / 17:30 / 20:45</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Pirates of the Caribbean</span></div>
-      <div class="movielist-movie-desc"><span>Adventure / Fantasy - 13:15 / 16:45 / 20:00</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Gladiator</span></div>
-      <div class="movielist-movie-desc"><span>Action / History - 15:00 / 18:15 / 21:30</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>The Shawshank Redemption</span></div>
-      <div class="movielist-movie-desc"><span>Drama - 14:30 / 18:00 / 21:15</span></div>
-    </li>
-  </ul>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Nordisk Film Biografer – Movie Listings</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
 
-<div class="screenboard monochrome">
-  <h1 class="screenboard-screenname">Screen 2</h1>
-  <ul class="movielist">
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>The Lord of the Rings</span></div>
-      <div class="movielist-movie-desc"><span>Fantasy / Adventure - 13:00 / 17:00 / 21:00</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Braveheart</span></div>
-      <div class="movielist-movie-desc"><span>Historical Drama - 14:15 / 18:15 / 21:45</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Inception</span></div>
-      <div class="movielist-movie-desc"><span>Sci-Fi / Thriller - 15:30 / 18:30 / 21:30</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Kingdom of Heaven</span></div>
-      <div class="movielist-movie-desc"><span>Historical Epic - 14:00 / 17:45 / 21:15</span></div>
-    </li>
-  </ul>
-</div>
+<body>
+  <main class="cinema-container">
 
-<div class="screenboard gold-on-black">
-  <h1 class="screenboard-screenname">Screen 3</h1>
-  <ul class="movielist">
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Forrest Gump</span></div>
-      <div class="movielist-movie-desc"><span>Drama / Comedy - 13:30 / 17:00 / 20:30</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Good Will Hunting</span></div>
-      <div class="movielist-movie-desc"><span>Drama / Romance - 14:15 / 17:30 / 20:45</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>Interstellar</span></div>
-      <div class="movielist-movie-desc"><span>Sci-Fi / Drama - 14:00 / 18:00 / 21:30</span></div>
-    </li>
-    <li class="movielist-movie">
-      <div class="movielist-movie-title"><span>How I Met Your Mother</span></div>
-      <div class="movielist-movie-desc"><span>Comedy / Series Marathon - 15:00 / 18:30 / 21:00</span></div>
-    </li>
-  </ul>
-</div>
+    <header class="page-header">
+      <p class="eyebrow">NORDISK FILM BIOGRAFER</p>
+      <h1>Now Showing</h1>
+      <p class="header-subtitle">Today's movie programme</p>
+    </header>
+
+    <section class="screen screen-one">
+      <div class="screen-heading">
+        <div>
+          <p class="screen-label">AUDITORIUM</p>
+          <h2>Screen 1</h2>
+        </div>
+        <span class="screen-number">01</span>
+      </div>
+
+      <div class="movie-list">
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Titanic</h3>
+            <p>Drama <span>·</span> Romance</p>
+          </div>
+          <div class="showtimes">
+            <span>14:00</span><span>17:30</span><span>20:45</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Pirates of the Caribbean</h3>
+            <p>Adventure <span>·</span> Fantasy</p>
+          </div>
+          <div class="showtimes">
+            <span>13:15</span><span>16:45</span><span>20:00</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Gladiator</h3>
+            <p>Action <span>·</span> History</p>
+          </div>
+          <div class="showtimes">
+            <span>15:00</span><span>18:15</span><span>21:30</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>The Shawshank Redemption</h3>
+            <p>Drama</p>
+          </div>
+          <div class="showtimes">
+            <span>14:30</span><span>18:00</span><span>21:15</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen screen-two">
+      <div class="screen-heading">
+        <div>
+          <p class="screen-label">AUDITORIUM</p>
+          <h2>Screen 2</h2>
+        </div>
+        <span class="screen-number">02</span>
+      </div>
+
+      <div class="movie-list">
+        <article class="movie">
+          <div class="movie-info">
+            <h3>The Lord of the Rings</h3>
+            <p>Fantasy <span>·</span> Adventure</p>
+          </div>
+          <div class="showtimes">
+            <span>13:00</span><span>17:00</span><span>21:00</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Braveheart</h3>
+            <p>Historical Drama</p>
+          </div>
+          <div class="showtimes">
+            <span>14:15</span><span>18:15</span><span>21:45</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Inception</h3>
+            <p>Sci-Fi <span>·</span> Thriller</p>
+          </div>
+          <div class="showtimes">
+            <span>15:30</span><span>18:30</span><span>21:30</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Kingdom of Heaven</h3>
+            <p>Historical Epic</p>
+          </div>
+          <div class="showtimes">
+            <span>14:00</span><span>17:45</span><span>21:15</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen screen-three">
+      <div class="screen-heading">
+        <div>
+          <p class="screen-label">AUDITORIUM</p>
+          <h2>Screen 3</h2>
+        </div>
+        <span class="screen-number">03</span>
+      </div>
+
+      <div class="movie-list">
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Forrest Gump</h3>
+            <p>Drama <span>·</span> Comedy</p>
+          </div>
+          <div class="showtimes">
+            <span>13:30</span><span>17:00</span><span>20:30</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Good Will Hunting</h3>
+            <p>Drama <span>·</span> Romance</p>
+          </div>
+          <div class="showtimes">
+            <span>14:15</span><span>17:30</span><span>20:45</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>Interstellar</h3>
+            <p>Sci-Fi <span>·</span> Drama</p>
+          </div>
+          <div class="showtimes">
+            <span>14:00</span><span>18:00</span><span>21:30</span>
+          </div>
+        </article>
+
+        <article class="movie">
+          <div class="movie-info">
+            <h3>How I Met Your Mother</h3>
+            <p>Comedy <span>·</span> Series Marathon</p>
+          </div>
+          <div class="showtimes">
+            <span>15:00</span><span>18:30</span><span>21:00</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>NORDISK FILM BIOGRAFER</span>
+      <span>ENJOY THE SHOW</span>
+    </footer>
+
+  </main>
+</body>
+</html>
