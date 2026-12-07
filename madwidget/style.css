@@ -1,0 +1,250 @@
+
+/* =========================================
+   FOOD CARDS – NOTION EDITION
+   Version 5
+   Background: Notion dark mode
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #191919;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  background: #191919;
+  font-family: 'Montserrat', sans-serif;
+  perspective: 2000px;
+  overflow: hidden;
+}
+
+/* =========================================
+   CARD STAGE
+========================================= */
+
+.food-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 650px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+}
+
+/* =========================================
+   FOOD CARD BASE
+========================================= */
+
+.food-card {
+  position: absolute;
+  width: 325px;
+  max-width: 85vw;
+  overflow: hidden;
+  border-radius: 30px;
+  background-color: #fff;
+  box-shadow: -30px 70px 150px -20px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+/* =========================================
+   CARD POSITIONS
+========================================= */
+
+.food-card--pizza {
+  left: 40%;
+  top: 29%;
+  z-index: 1;
+  transform: rotateX(22deg) rotate(-14deg) rotateY(17deg) translateZ(30px);
+}
+
+.food-card--chicken {
+  left: 51%;
+  top: 33%;
+  z-index: 2;
+  transform: rotateX(22deg) rotate(-14deg) rotateY(17deg) translateZ(50px);
+}
+
+.food-card--coffee {
+  left: 35%;
+  top: 37%;
+  z-index: 0;
+  transform: rotateX(22deg) rotate(-14deg) rotateY(17deg) translateZ(-20px);
+}
+
+/* HOVER EFFECTS */
+
+.food-card--pizza:hover {
+  z-index: 5;
+  transform: rotateX(22deg) rotate(-14deg) rotateY(17deg) translateZ(70px);
+}
+
+.food-card--chicken:hover {
+  z-index: 5;
+  transform: rotateX(22deg) rotate(-14deg) rotateY(17deg) translateZ(90px);
+}
+
+.food-card--coffee:hover {
+  z-index: 5;
+  transform: rotateX(22deg) rotate(-14deg) rotateY(17deg) translateZ(30px);
+}
+
+/* =========================================
+   FOOD IMAGE
+========================================= */
+
+.food-card__image {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.food-card__image img {
+  position: absolute;
+  width: 110%;
+  max-width: none;
+  height: 200px;
+  left: -5%;
+  top: -20px;
+  object-fit: cover;
+  object-position: center;
+  border-bottom-right-radius: 30px;
+  transform: rotate(8deg) translate(-10px, -35px);
+}
+
+/* =========================================
+   CARD DETAILS
+========================================= */
+
+.food-card__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 8px;
+  padding: 12px 30px 22px;
+}
+
+.food-card__name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 18px;
+  font-weight: 700;
+  color: #11313c;
+}
+
+.food-card__price {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f7736e;
+  text-align: right;
+}
+
+.food-card__desc {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 13px;
+  font-weight: 500;
+  color: #949a98;
+}
+
+.food-card__rating {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* =========================================
+   STARS
+========================================= */
+
+.food-card__star {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: #dadada;
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+
+.food-card__star:not(:last-child) {
+  margin-right: 4px;
+}
+
+.food-card__star--gold {
+  background-color: #e6c356;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 750px) {
+  body {
+    overflow: auto;
+    padding: 20px 10px;
+  }
+
+  .food-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    height: auto;
+    padding: 10px 0 30px;
+    perspective: none;
+  }
+
+  .food-card,
+  .food-card--pizza,
+  .food-card--chicken,
+  .food-card--coffee {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(325px, 90vw);
+    max-width: none;
+    transform: none;
+  }
+
+  .food-card:hover,
+  .food-card--pizza:hover,
+  .food-card--chicken:hover,
+  .food-card--coffee:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* =========================================
+   SMALL EMBEDS
+========================================= */
+
+@media (max-width: 380px) {
+  .food-card__details {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
